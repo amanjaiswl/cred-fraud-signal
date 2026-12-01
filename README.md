@@ -188,20 +188,6 @@ curl -s localhost:8000/score_user -H 'content-type: application/json' -d '{
 This returns `decision` (`hold_coins` / `step_up` / `allow`), `fired_rules`, `model_score`
 and the top SHAP `reasons`.
 
-## What I would do next at CRED
-
-- **Rewards:**
-  - Vest sign-up and referral bonuses against real activity.
-  - Hold coins at the end of the coin hold using a link-aware model.
-  - Enforce at ring level.
-  - Track each rule's precision weekly so a `fast_cycle`-style collapse shows up within days.
-- **New rails:** new payment rails such as UPI scan & pay, tap-to-pay, payment-aggregator
-  merchants and BNPL each add an earn path. Each needs the same threat model → signal →
-  adaptive test loop before launch, not after.
-- **Features:** move the batch features to a streaming feature store, and keep point-in-time
-  tests like the ones here to prevent training/serving skew.
-- **Attacker-costly signals:** device integrity, funding-source and payout graphs, rather
-  than more thresholds.
 
 ## Limits
 
