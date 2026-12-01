@@ -1,0 +1,9 @@
+device_fp,cards,fraud_txns,first_day,last_day
+desktop|chrome 55.0,4,2.0,11.1,112.0
+desktop|Windows|chrome 63.0,3,0.0,16.1,64.1
+mobile|LG-H500 Build/LRX21Y|chrome 43.0 for android,3,3.0,30.0,108.3
+mobile|SM-N920A Build/MMB29K|chrome 63.0 for android,3,3.0,64.3,69.8
+mobile|moto x4 Build/OPWS27.57-40-6|chrome generic for android,3,0.0,103.8,110.0
+desktop|Windows|chrome 64.0,2,7.0,64.0,112.9
+desktop|chrome 63.0,2,0.0,16.7,64.8
+mobile|E5803 Build/32.4.A.1.54|chrome 62.0 for android,2,0.0,16.3,19.6

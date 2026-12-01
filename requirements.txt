@@ -1,0 +1,14 @@
+duckdb
+pandas
+numpy
+pyarrow
+scikit-learn
+lightgbm
+fastapi
+uvicorn
+httpx
+pytest
+matplotlib
+pyyaml
+networkx
+scipy

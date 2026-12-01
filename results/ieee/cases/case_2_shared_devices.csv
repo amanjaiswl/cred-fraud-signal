@@ -1,0 +1,11 @@
+device_fp,cards,fraud_txns,first_day,last_day
+mobile|mobile safari generic,22,4.0,58.1,120.6
+desktop|Windows|chrome 65.0,18,13.0,112.2,120.7
+desktop|Windows|chrome 64.0,15,3.0,80.3,118.8
+desktop|chrome 65.0,14,0.0,113.0,120.0
+desktop|Trident/7.0|ie 11.0 for desktop,9,1.0,21.8,119.5
+desktop|Windows|chrome 63.0,9,0.0,21.8,117.9
+desktop|Windows|firefox 59.0,8,0.0,112.8,119.2
+desktop|chrome 63.0,8,6.0,21.8,112.4
+desktop|chrome 64.0,5,2.0,80.0,114.4
+mobile|SM-J510MN Build/MMB29M|chrome 65.0 for android,5,0.0,112.6,119.2

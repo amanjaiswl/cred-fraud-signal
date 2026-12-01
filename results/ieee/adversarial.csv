@@ -1,0 +1,17 @@
+detector,attacker,recall
+rules only (YAML),none,0.1782857142857143
+rules only (YAML),cheap,0.17746938775510204
+rules only (YAML),medium,0.17746938775510204
+rules only (YAML),expensive,0.004408163265306122
+model: vendor features,none,0.2453877551020408
+model: vendor features,cheap,0.24048979591836736
+model: vendor features,medium,0.19314285714285714
+model: vendor features,expensive,0.001142857142857143
+model: full,none,0.26563265306122447
+model: full,cheap,0.25257142857142856
+model: full,medium,0.15787755102040815
+model: full,expensive,0.0004897959183673469
+model: full minus cheap features,none,0.26612244897959186
+model: full minus cheap features,cheap,0.26612244897959186
+model: full minus cheap features,medium,0.18024489795918366
+model: full minus cheap features,expensive,0.0008163265306122449

@@ -1,0 +1,76 @@
+# Detection rules for the IEEE-CIS transaction data.
+# `expr` is evaluated with pandas against the feature frame; `{t}` is the threshold.
+# `tune` (optional) is the grid searched on the TRAIN period only.
+# `columns` lists the features a rule needs (used by the API to build a frame).
+
+rules:
+  - name: velocity_1h
+    description: card used >= {t} times in the previous hour
+    expr: "card_txn_1h >= {t}"
+    t: 3
+    tune: [1, 2, 3, 4, 5, 8]
+    columns: [card_txn_1h]
+    attacker_cost: cheap        # slow down
+
+  - name: burst_24h
+    description: card used >= {t} times in the previous 24h
+    expr: "card_txn_24h >= {t}"
+    t: 5
+    tune: [3, 5, 10, 20, 40]
+    columns: [card_txn_24h]
+    attacker_cost: cheap
+
+  - name: card_testing
+    description: ">= {t} small (<$5) payments on the card in 24h"
+    expr: "card_small_24h >= {t}"
+    t: 1
+    tune: [1, 2, 3]
+    columns: [card_small_24h]
+    attacker_cost: cheap
+
+  - name: amount_spike
+    description: amount >= {t}x the card's historical average
+    expr: "amt_ratio >= {t}"
+    t: 3
+    tune: [2, 3, 5, 10, 20]
+    columns: [amt_ratio]
+    attacker_cost: cheap
+
+  - name: new_device_existing_card
+    description: established card used from a device never seen with it
+    expr: "device_new_for_card == 1"
+    columns: [device_new_for_card]
+    attacker_cost: medium       # needs the victim's device or a good spoof
+
+  - name: young_device
+    description: device fingerprint seen with <= {t} distinct cards so far
+    expr: "device_distinct_cards <= {t}"
+    t: 4
+    columns: [device_distinct_cards]
+    attacker_cost: medium
+
+  - name: known_fraud_entity
+    description: this card already has a confirmed fraud (label matured >= 30 days)
+    expr: "card_known_fraud >= 1"
+    columns: [card_known_fraud]
+    attacker_cost: expensive    # needs a fresh card
+
+  - name: device_known_fraud
+    description: this device fingerprint already has a confirmed fraud (matured)
+    expr: "device_known_fraud >= 1"
+    columns: [device_known_fraud]
+    attacker_cost: expensive
+
+  - name: linked_to_known_fraud
+    description: card's graph component contains >= {t} confirmed frauds (matured)
+    expr: "comp_known_fraud >= {t}"
+    t: 1
+    tune: [1, 2, 3, 5]
+    columns: [comp_known_fraud]
+    attacker_cost: expensive    # must break every shared device / card link
+
+  - name: night_txn
+    description: transaction between 00:00 and 05:59 (dataset clock)
+    expr: "hour_of_day <= 5"
+    columns: [hour_of_day]
+    attacker_cost: cheap

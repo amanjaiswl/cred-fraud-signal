@@ -1,0 +1,22 @@
+# CRED-like rewards world (SYNTHETIC). All numbers are assumptions chosen to be plausible,
+# not CRED data. Change them and re-run `make world` to see how detection holds up.
+seed: 7
+days: 90                  # simulated period
+signup_days: 69           # users sign up between day 0 and this day
+observe_days: 21          # each user is scored 21 days after signup ("coin hold" period)
+n_users: 50000
+power_user_share: 0.05    # legitimate heavy users: many cards, many redemptions, family reimbursements
+household_share: 0.04     # normal users sharing a device/IP with family
+farmer_share: 0.025       # share of accounts that are farmers
+variants:                 # share of farmers by variant
+  device_farm: 0.30
+  cycling: 0.25
+  referral_ring: 0.25
+  redemption_dump: 0.20
+ring_size: [8, 40]
+
+coins:
+  per_rupee_bill: 1.0     # coins earned per rupee of card bill paid
+  signup_bonus: 1000      # on the first bill payment
+  referral_bonus: 1000    # to both referrer and referee, after the referee's first bill payment
+  inr_per_coin: 0.02      # assumed cost to CRED per coin when redeemed (for "rupees saved")

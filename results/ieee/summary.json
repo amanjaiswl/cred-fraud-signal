@@ -1,0 +1,163 @@
+{
+  "rows": {
+    "train": 324797,
+    "val": 88581,
+    "test": 177162
+  },
+  "base_rate_test": 0.034572876802023006,
+  "graph_cap": 5,
+  "graph_cap_selection": [
+    {
+      "cap": 5,
+      "support": 0.011364021219407815,
+      "lift_train": 8.56693102282197,
+      "recall_train": 0.09735478592855194
+    },
+    {
+      "cap": 10,
+      "support": 0.02676748861596628,
+      "lift_train": 5.34860796581075,
+      "recall_train": 0.1431688028361058
+    },
+    {
+      "cap": 30,
+      "support": 0.11318146411450844,
+      "lift_train": 2.5829058013552815,
+      "recall_train": 0.2923370602672484
+    }
+  ],
+  "label_structure": {
+    "transactions": 590540,
+    "fraud_transactions": 20663,
+    "entities": 222493,
+    "fraud_entities": 8199,
+    "share_fraud_txn_on_entity_with_earlier_fraud": 0.6032037942215555,
+    "share_fraud_entities_all_fraud": 0.6214172460056104,
+    "fraud_share_after_first_fraud": 0.44901268377053905,
+    "fraud_entity_span_days_median": 0.0,
+    "fraud_entity_span_days_p90": 12.674701388888883,
+    "share_fraud_entities_active_beyond_30d": 0.057689962190511035
+  },
+  "rule_thresholds": {
+    "velocity_1h": 4,
+    "burst_24h": 3,
+    "card_testing": 1,
+    "amount_spike": 3,
+    "linked_to_known_fraud": 1
+  },
+  "rules_disabled_by_validation": [],
+  "decision_policy": {
+    "block_threshold": 0.6953716372610376,
+    "review_threshold": 0.49122563629161975,
+    "days": 62.188981481481484,
+    "block": {
+      "per_day": 38.415165244527955,
+      "precision": 0.8869820008371704,
+      "recall": 0.3459591836734694,
+      "fraud_amount_share": 0.24963015282759243,
+      "good_customers_per_day": 4.341605113446023
+    },
+    "step_up": {
+      "per_day": 14.761457385716476,
+      "precision": 0.6034858387799564,
+      "recall": 0.09044897959183673,
+      "fraud_amount_share": 0.06688555462038347,
+      "good_customers_per_day": 5.853126893682786
+    },
+    "block_or_step_up": {
+      "per_day": 53.17662263024443,
+      "precision": 0.8082854550952525,
+      "recall": 0.4364081632653061,
+      "fraud_amount_share": 0.3165157074479759,
+      "good_customers_per_day": 10.194732007128808
+    }
+  },
+  "cases": [
+    {
+      "ring": 468,
+      "entities": 6,
+      "devices": 1,
+      "card_bases": 1,
+      "txns": 12,
+      "fraud_txns": 11,
+      "fraud_entities": 5,
+      "entity_fraud_share": 0.8333333333333334,
+      "members": 6,
+      "case": 1,
+      "cluster_entities": 6,
+      "case_entities": 6,
+      "case_fraud_entities": 5,
+      "case_txns": 12,
+      "case_fraud_txns": 11,
+      "case_amount": 2200.0
+    },
+    {
+      "ring": 134,
+      "entities": 1226,
+      "devices": 631,
+      "card_bases": 48,
+      "txns": 15037,
+      "fraud_txns": 1417,
+      "fraud_entities": 432,
+      "entity_fraud_share": 0.3523654159869494,
+      "members": 1226,
+      "case": 2,
+      "cluster_entities": 1226,
+      "case_entities": 63,
+      "case_fraud_entities": 28,
+      "case_txns": 747,
+      "case_fraud_txns": 71,
+      "case_amount": 32640.173000000003
+    },
+    {
+      "ring": 897,
+      "entities": 18,
+      "devices": 5,
+      "card_bases": 3,
+      "txns": 69,
+      "fraud_txns": 21,
+      "fraud_entities": 8,
+      "entity_fraud_share": 0.4444444444444444,
+      "members": 18,
+      "case": 3,
+      "cluster_entities": 18,
+      "case_entities": 18,
+      "case_fraud_entities": 8,
+      "case_txns": 69,
+      "case_fraud_txns": 21,
+      "case_amount": 3200.2089999999994
+    }
+  ],
+  "comparison_headline": {
+    "rules only (YAML)": {
+      "pr_auc": 0.1644,
+      "precision@1.0%": 0.4509,
+      "recall@1.0%": 0.1304
+    },
+    "model: vendor features": {
+      "pr_auc": 0.5015,
+      "precision@1.0%": 0.8482,
+      "recall@1.0%": 0.2454
+    },
+    "model: + my SQL signals": {
+      "pr_auc": 0.5046,
+      "precision@1.0%": 0.8499,
+      "recall@1.0%": 0.2459
+    },
+    "model: + signals + history + graph": {
+      "pr_auc": 0.6207,
+      "precision@1.0%": 0.9182,
+      "recall@1.0%": 0.2656
+    },
+    "model: same, instant labels (leaky)": {
+      "pr_auc": 0.8494,
+      "precision@1.0%": 0.9893,
+      "recall@1.0%": 0.2862
+    },
+    "isolation forest (no labels)": {
+      "pr_auc": 0.0393,
+      "precision@1.0%": 0.0435,
+      "recall@1.0%": 0.0126
+    }
+  }
+}

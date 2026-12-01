@@ -1,0 +1,14 @@
+.venv/
+data
+data/
+kaggle_api.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+models/
+*.parquet
+.duckdb
+*.duckdb
+.claude/
+results_quick/
+models_quick/

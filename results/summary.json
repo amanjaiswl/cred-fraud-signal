@@ -1,0 +1,77 @@
+{
+  "rows": {
+    "train": 324797,
+    "val": 88581,
+    "test": 177162
+  },
+  "base_rate_test": 0.034572876802023006,
+  "rules_disabled_by_validation": [],
+  "thresholds": {
+    "velocity_1h": 4,
+    "burst_24h": 3,
+    "card_testing_small_24h": 1,
+    "amt_spike_ratio": 3
+  },
+  "comparison": {
+    "rules only": {
+      "n": 177162,
+      "base_rate": 0.0346,
+      "pr_auc": 0.0602,
+      "roc_auc": 0.651,
+      "precision@0.5%": 0.0463,
+      "recall@0.5%": 0.0067,
+      "lift@0.5%": 1.3385,
+      "precision@1.0%": 0.0451,
+      "recall@1.0%": 0.0131,
+      "lift@1.0%": 1.3058,
+      "precision@5.0%": 0.0818,
+      "recall@5.0%": 0.1184,
+      "lift@5.0%": 2.3671
+    },
+    "model (raw features)": {
+      "n": 177162,
+      "base_rate": 0.0346,
+      "pr_auc": 0.5015,
+      "roc_auc": 0.8925,
+      "precision@0.5%": 0.9244,
+      "recall@0.5%": 0.1337,
+      "lift@0.5%": 26.7371,
+      "precision@1.0%": 0.8482,
+      "recall@1.0%": 0.2454,
+      "lift@1.0%": 24.5335,
+      "precision@5.0%": 0.3898,
+      "recall@5.0%": 0.5638,
+      "lift@5.0%": 11.274
+    },
+    "model (raw + signals)": {
+      "n": 177162,
+      "base_rate": 0.0346,
+      "pr_auc": 0.5046,
+      "roc_auc": 0.8945,
+      "precision@0.5%": 0.9368,
+      "recall@0.5%": 0.1355,
+      "lift@0.5%": 27.0962,
+      "precision@1.0%": 0.8499,
+      "recall@1.0%": 0.2459,
+      "lift@1.0%": 24.5825,
+      "precision@5.0%": 0.3867,
+      "recall@5.0%": 0.5593,
+      "lift@5.0%": 11.1858
+    },
+    "rules + model blend": {
+      "n": 177162,
+      "base_rate": 0.0346,
+      "pr_auc": 0.3255,
+      "roc_auc": 0.874,
+      "precision@0.5%": 0.6603,
+      "recall@0.5%": 0.0955,
+      "lift@0.5%": 19.0979,
+      "precision@1.0%": 0.5497,
+      "recall@1.0%": 0.159,
+      "lift@1.0%": 15.8986,
+      "precision@5.0%": 0.3173,
+      "recall@5.0%": 0.4589,
+      "lift@5.0%": 9.1778
+    }
+  }
+}

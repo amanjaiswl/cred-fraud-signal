@@ -1,0 +1,7 @@
+attacker,detector,recall,precision,false_positives,legit_users
+naive,v1 per-account,1.0,0.9765625,24,20000
+naive,v2 + graph link,1.0,0.9765625,24,20000
+evasive,v1 per-account,0.0,0.0,4,20000
+evasive,v2 + graph link,0.0,0.0,4,20000
+rooted,v1 per-account,0.0,0.0,14,20000
+rooted,v2 + graph link,1.0,0.9861932938856016,14,20000

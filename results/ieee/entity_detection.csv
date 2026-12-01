@@ -1,0 +1,4 @@
+approach,fraud_entities,entities_alerted,median_fraud_txns_before_first_alert,fraud_amount_caught_share,fraud_amount_before_first_alert_share
+rules only (YAML),2648,0.09894259818731117,0.0,0.10215474742801209,0.8667905751377394
+model: vendor features,2648,0.35007552870090636,0.0,0.15127171977637466,0.833816174914887
+model: + signals + history + graph,2648,0.3085347432024169,0.0,0.1894631173705559,0.7821009323704919

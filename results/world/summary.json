@@ -1,0 +1,152 @@
+{
+ "config": {
+  "seed": 7,
+  "days": 90,
+  "signup_days": 69,
+  "observe_days": 21,
+  "n_users": 50000,
+  "power_user_share": 0.05,
+  "household_share": 0.04,
+  "farmer_share": 0.025,
+  "variants": {
+   "device_farm": 0.3,
+   "cycling": 0.25,
+   "referral_ring": 0.25,
+   "redemption_dump": 0.2
+  },
+  "ring_size": [
+   8,
+   40
+  ],
+  "coins": {
+   "per_rupee_bill": 1.0,
+   "signup_bonus": 1000,
+   "referral_bonus": 1000,
+   "inr_per_coin": 0.02
+  }
+ },
+ "split_days": [
+  35,
+  45
+ ],
+ "review_frac": 0.03,
+ "tables": {
+  "users": 49999,
+  "devices": 52837,
+  "user_devices": 112872,
+  "cards": 84412,
+  "bill_payments": 169594,
+  "upi_txns": 362627,
+  "coin_ledger": 272991,
+  "referrals": 7528,
+  "redemptions": 38342
+ },
+ "groups": {
+  "normal": 46351,
+  "power": 2399,
+  "device_farm": 375,
+  "cycling": 312,
+  "referral_ring": 312,
+  "redemption_dump": 250
+ },
+ "rows": {
+  "train": 25315,
+  "val": 7163,
+  "test": 17521
+ },
+ "farmers_test": 415,
+ "decision_policy": {
+  "hold_threshold": 0.002463150788250462,
+  "step_up_threshold": 0.00011242320093894749,
+  "test_days": 23.9950666349028,
+  "hold": {
+   "users_per_day": 14.58633165414495,
+   "farmers": 283,
+   "honest_users": 67,
+   "honest_per_day": 2.792240630936319,
+   "power_users": 0,
+   "farm_coins_held_share": 0.979588176508197,
+   "farm_inr_held": 96644.90297619563,
+   "honest_users_held": 67
+  },
+  "step_up": {
+   "users_per_day": 55.84481261872637,
+   "farmers": 15,
+   "honest_users": 1325,
+   "honest_per_day": 55.21968411926302,
+   "power_users": 320,
+   "farm_coins_held_share": 0.014457688595804541,
+   "farm_inr_held": 1426.3768643903063,
+   "honest_users_held": 1325
+  },
+  "allow": {
+   "users_per_day": 655.134667437596,
+   "farmers": 6,
+   "honest_users": 15714,
+   "honest_per_day": 654.8846160378106,
+   "power_users": 547,
+   "farm_coins_held_share": 0.005954134895998689,
+   "farm_inr_held": 587.427250686257,
+   "honest_users_held": 15714
+  }
+ },
+ "louvain_naive": {
+  "communities": 115,
+  "farm_communities": 94,
+  "median_farmer_share_of_farm_communities": 1.0,
+  "mixed_communities_with_power_users": 0
+ },
+ "louvain_adapted": {
+  "communities": 126,
+  "farm_communities": 105,
+  "median_farmer_share_of_farm_communities": 1.0,
+  "mixed_communities_with_power_users": 0
+ },
+ "headline": {
+  "model: per-account features | naive": {
+   "pr_auc": 1.0,
+   "recall@3.0%": 1.0,
+   "precision@3.0%": 0.789
+  },
+  "model: per-account features | adapted": {
+   "pr_auc": 0.839,
+   "recall@3.0%": 0.852,
+   "precision@3.0%": 0.495
+  },
+  "model: + link & graph features | naive": {
+   "pr_auc": 1.0,
+   "recall@3.0%": 1.0,
+   "precision@3.0%": 0.789
+  },
+  "model: + link & graph features | adapted": {
+   "pr_auc": 0.96,
+   "recall@3.0%": 0.967,
+   "precision@3.0%": 0.562
+  },
+  "model: retrained on adapted labels | adapted": {
+   "pr_auc": 1.0,
+   "recall@3.0%": 1.0,
+   "precision@3.0%": 0.581
+  },
+  "isolation forest (no labels) | naive": {
+   "pr_auc": 0.209,
+   "recall@3.0%": 0.282,
+   "precision@3.0%": 0.222
+  },
+  "rules v2, weighted | naive": {
+   "pr_auc": 0.999,
+   "recall@3.0%": 1.0,
+   "precision@3.0%": 0.789
+  },
+  "isolation forest (no labels) | adapted": {
+   "pr_auc": 0.212,
+   "recall@3.0%": 0.438,
+   "precision@3.0%": 0.254
+  },
+  "rules v2, weighted | adapted": {
+   "pr_auc": 0.935,
+   "recall@3.0%": 0.964,
+   "precision@3.0%": 0.56
+  }
+ }
+}

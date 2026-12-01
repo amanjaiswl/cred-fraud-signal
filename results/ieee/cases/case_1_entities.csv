@@ -1,0 +1,7 @@
+entity,txns,fraud_txns,first_day,last_day,amount,devices,products,emails,card_type,addr1
+1068_555.0_150.0_mastercard_224.0_debit_299.0_56,1,0.0,56.1,56.1,59.0,0,W,hotmail.com,mastercard debit,299.0
+6019_583.0_150.0_visa_226.0_credit_308.0_102,7,7.0,102.2,108.6,1541.0,1,"H,W","hotmail.com,yahoo.com",visa credit,308.0
+9803_583.0_150.0_visa_226.0_credit_299.0_115,1,1.0,115.9,115.9,150.0,1,H,gmail.com,visa credit,299.0
+10616_583.0_150.0_visa_226.0_credit_264.0_115,1,1.0,116.0,116.0,150.0,1,H,gmail.com,visa credit,264.0
+1068_555.0_150.0_mastercard_224.0_debit_299.0_115,1,1.0,116.0,116.0,150.0,1,H,gmail.com,mastercard debit,299.0
+13858_555.0_150.0_mastercard_224.0_debit_299.0_115,1,1.0,116.0,116.0,150.0,1,H,gmail.com,mastercard debit,299.0
